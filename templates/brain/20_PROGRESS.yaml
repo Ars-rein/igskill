@@ -1,0 +1,40 @@
+# Execution RAM / cold-start handoff. AI-owned. See AGENTS.md section 1.
+# Execution state only: milestone definitions live in 50_ROADMAP.md.
+# Format: flat keys; null | true | 12 | "text" | [a, b] | block lists | block scalars (|).
+# Validate with: python <AXL>/tools/brain.py doctor
+
+# Schema of this file. Do not edit.
+schema_version: 3
+
+# ISO date of the last SHUTDOWN (YYYY-MM-DD).
+last_updated: null
+
+# Who last wrote this file (e.g. claude-code, cursor-agent, agency:roblox-systems-scripter).
+last_agent: null
+
+# Host that last wrote this file (claude-code, cursor, codex, antigravity, other).
+last_ide: null
+
+# ID only. Objective and criteria live in 50_ROADMAP.md.
+current_milestone: null
+
+# Scene, place, route or primary file in focus, if any.
+current_scene: null
+
+# Last build/place version that was playtested or deployed, if any.
+current_build: null
+
+# System file names under brain/systems/ (without .md) to load on BOOT.
+systems_in_scope: []
+
+# Sole in-progress list. Never mirrored into the backlog.
+working_on: []
+
+# Known bugs or risks.
+known_issues: []
+
+# Blockers that need a human decision or outside input.
+blocked: []
+
+# Self-contained handoff: what finished, what remains, what the next agent does first.
+session_summary: null

@@ -1,0 +1,105 @@
+{
+  "id": "game-design",
+  "name": "Game Design (pre-production)",
+  "description": "Engine-agnostic design work: concept, GDD, loops, economy, paper or web prototypes, pitch decks. Pick an engine profile once the design is approved.",
+  "detect": [
+    "GDD.md",
+    "design/",
+    "*.gdd.md"
+  ],
+  "detect_weight": 1,
+  "brain_extras": [
+    "design",
+    "playtests"
+  ],
+  "recommended_mcps": [
+    {
+      "id": "claude-in-chrome",
+      "name": "Claude in Chrome / Playwright MCP",
+      "purpose": "Drive the running app: click flows, read console, screenshots.",
+      "install": "Chrome extension, or `claude mcp add playwright npx @playwright/mcp@latest`"
+    }
+  ],
+  "skill_domains": [
+    "game-design",
+    "process",
+    "docs",
+    "media"
+  ],
+  "key_skills": [
+    "brainstorming",
+    "prototype",
+    "canvas-design",
+    "pptx",
+    "xlsx",
+    "dataviz"
+  ],
+  "recommended_agents": [
+    {
+      "name": "Game Designer",
+      "role": "design",
+      "purpose": "Loops, mechanics, balancing, GDD authorship.",
+      "agency": "game-development/game-designer.md",
+      "local_agent": "Game Designer"
+    },
+    {
+      "name": "Economy Designer",
+      "role": "design",
+      "purpose": "Currencies, sources/sinks, inflation, monetization modelling.",
+      "agency": "game-development/economy-designer.md",
+      "local_agent": "Economy Designer"
+    },
+    {
+      "name": "Level Designer",
+      "role": "design",
+      "purpose": "Spatial flow, encounter pacing, environmental storytelling.",
+      "agency": "game-development/level-designer.md",
+      "local_agent": "Level Designer"
+    },
+    {
+      "name": "Narrative Designer",
+      "role": "design",
+      "purpose": "Story, quests, dialogue, lore that supports the loop.",
+      "agency": "game-development/narrative-designer.md"
+    },
+    {
+      "name": "Rapid Prototyper",
+      "role": "builder",
+      "purpose": "Throwaway playable prototypes to test a loop fast.",
+      "agency": "engineering/engineering-rapid-prototyper.md"
+    },
+    {
+      "name": "Reality Checker",
+      "role": "qa",
+      "purpose": "Adversarial verification: evidence before 'done'.",
+      "agency": "testing/testing-reality-checker.md"
+    }
+  ],
+  "starter_systems": [
+    {
+      "name": "CoreLoop",
+      "purpose": "The mechanic being proven.",
+      "template": "GAME_SYSTEM"
+    },
+    {
+      "name": "Progression",
+      "purpose": "Unlock curve and pacing.",
+      "template": "GAME_SYSTEM"
+    },
+    {
+      "name": "Economy",
+      "purpose": "Currencies, sources/sinks, simulation sheet.",
+      "template": "GAME_SYSTEM"
+    }
+  ],
+  "invariants": [
+    "Every feature names the pillar it serves.",
+    "Numbers are simulated (sheet or script) before they're built."
+  ],
+  "verify": [
+    "economy sheet/sim runs",
+    "prototype playable in browser",
+    "playtest entry with a verdict"
+  ],
+  "ship_gate": "design"
+}

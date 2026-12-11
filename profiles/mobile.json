@@ -1,0 +1,98 @@
+{
+  "id": "mobile",
+  "name": "Mobile App",
+  "description": "Expo/React Native, Flutter, SwiftUI or Kotlin apps.",
+  "detect": [
+    "app.json:expo",
+    "pubspec.yaml",
+    "*.xcodeproj",
+    "android/build.gradle",
+    "ios/"
+  ],
+  "detect_weight": 2,
+  "brain_extras": [],
+  "recommended_mcps": [
+    {
+      "id": "device",
+      "name": "Simulator / device logs",
+      "purpose": "Run and inspect on device.",
+      "install": "platform tooling"
+    },
+    {
+      "id": "graphify-mcp",
+      "name": "Graphify (local --code-only AST graph)",
+      "purpose": "Callers/callees and blast radius before edits on large codebases.",
+      "install": "uv tool install \"graphifyy[mcp]\" && graphify extract . --code-only; register profiles/templates/mcp-graphify.json"
+    }
+  ],
+  "skill_domains": [
+    "web-design",
+    "web-motion",
+    "process"
+  ],
+  "key_skills": [
+    "animate-expo",
+    "write-swift",
+    "mobile-native",
+    "apple-design",
+    "impeccable"
+  ],
+  "recommended_agents": [
+    {
+      "name": "Mobile App Builder",
+      "role": "builder",
+      "purpose": "Native/cross-platform app build.",
+      "agency": "engineering/engineering-mobile-app-builder.md"
+    },
+    {
+      "name": "Mobile Release Engineer",
+      "role": "builder",
+      "purpose": "Store builds, signing, release trains.",
+      "agency": "engineering/engineering-mobile-release-engineer.md"
+    },
+    {
+      "name": "UI Designer",
+      "role": "design",
+      "purpose": "Design tokens, type, hierarchy, polish.",
+      "agency": "design/design-ui-designer.md",
+      "local_agent": "UI Designer"
+    },
+    {
+      "name": "Reality Checker",
+      "role": "qa",
+      "purpose": "Adversarial verification: evidence before 'done'.",
+      "agency": "testing/testing-reality-checker.md"
+    }
+  ],
+  "starter_systems": [
+    {
+      "name": "Navigation",
+      "purpose": "Stacks, tabs, deep links.",
+      "template": "SYSTEM"
+    },
+    {
+      "name": "LocalCache",
+      "purpose": "Offline storage.",
+      "template": "SYSTEM"
+    },
+    {
+      "name": "RemoteSync",
+      "purpose": "API sync, conflicts.",
+      "template": "SYSTEM"
+    },
+    {
+      "name": "UI",
+      "purpose": "Components, theming.",
+      "template": "SYSTEM"
+    }
+  ],
+  "invariants": [
+    "Works offline for the core loop, or says why not."
+  ],
+  "verify": [
+    "typecheck",
+    "unit tests",
+    "device run"
+  ],
+  "ship_gate": "mobile"
+}

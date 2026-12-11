@@ -1,0 +1,113 @@
+{
+  "id": "backend-services",
+  "name": "Backend Services",
+  "description": "APIs and services in Go, Rust, Python (FastAPI/Django), Node or Java.",
+  "detect": [
+    "go.mod",
+    "Cargo.toml",
+    "pyproject.toml",
+    "requirements.txt",
+    "pom.xml",
+    "build.gradle",
+    "Dockerfile",
+    "docker-compose.yml"
+  ],
+  "detect_weight": 1,
+  "brain_extras": [],
+  "recommended_mcps": [
+    {
+      "id": "docker",
+      "name": "Docker / container runtime",
+      "purpose": "Container state and logs.",
+      "install": "Docker MCP"
+    },
+    {
+      "id": "postgres",
+      "name": "Database MCP",
+      "purpose": "Schemas and queries.",
+      "install": "Postgres MCP"
+    },
+    {
+      "id": "graphify-mcp",
+      "name": "Graphify (local --code-only AST graph)",
+      "purpose": "Callers/callees and blast radius before edits on large codebases.",
+      "install": "uv tool install \"graphifyy[mcp]\" && graphify extract . --code-only; register profiles/templates/mcp-graphify.json"
+    }
+  ],
+  "skill_domains": [
+    "process",
+    "web-build"
+  ],
+  "key_skills": [
+    "python-pro",
+    "systematic-debugging",
+    "test-driven-development",
+    "replica-backend"
+  ],
+  "recommended_agents": [
+    {
+      "name": "Backend Architect",
+      "role": "builder",
+      "purpose": "APIs, auth, data layer, server actions.",
+      "agency": "engineering/engineering-backend-architect.md",
+      "local_agent": "Backend Architect"
+    },
+    {
+      "name": "API Platform Engineer",
+      "role": "builder",
+      "purpose": "Contract-first APIs, versioning, SDKs.",
+      "agency": "engineering/engineering-api-platform-engineer.md",
+      "local_agent": "API Platform Engineer"
+    },
+    {
+      "name": "SRE",
+      "role": "builder",
+      "purpose": "SLOs, observability, incident readiness.",
+      "agency": "engineering/engineering-sre.md"
+    },
+    {
+      "name": "Code Reviewer",
+      "role": "qa",
+      "purpose": "Correctness, security, maintainability.",
+      "agency": "engineering/engineering-code-reviewer.md",
+      "local_agent": "Code Reviewer"
+    },
+    {
+      "name": "API Tester",
+      "role": "qa",
+      "purpose": "Contract and negative-path API tests.",
+      "agency": "testing/testing-api-tester.md"
+    }
+  ],
+  "starter_systems": [
+    {
+      "name": "Gateway",
+      "purpose": "Routing, auth, rate limits.",
+      "template": "SYSTEM"
+    },
+    {
+      "name": "ServiceCore",
+      "purpose": "Domain logic.",
+      "template": "SYSTEM"
+    },
+    {
+      "name": "Data",
+      "purpose": "Schema, migrations.",
+      "template": "SYSTEM"
+    },
+    {
+      "name": "Messaging",
+      "purpose": "Queues, events, retries.",
+      "template": "SYSTEM"
+    }
+  ],
+  "invariants": [
+    "Every handler is idempotent or says why not."
+  ],
+  "verify": [
+    "build",
+    "unit + integration tests",
+    "contract tests"
+  ],
+  "ship_gate": "web"
+}

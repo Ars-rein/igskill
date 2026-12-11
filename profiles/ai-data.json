@@ -1,0 +1,88 @@
+{
+  "id": "ai-data",
+  "name": "AI / Data",
+  "description": "ML models, data pipelines, LLM apps, notebooks.",
+  "detect": [
+    "*.ipynb",
+    "pyproject.toml:torch",
+    "requirements.txt:torch",
+    "requirements.txt:pandas",
+    "dvc.yaml"
+  ],
+  "detect_weight": 2,
+  "brain_extras": [],
+  "recommended_mcps": [
+    {
+      "id": "jupyter",
+      "name": "Jupyter",
+      "purpose": "Run notebooks.",
+      "install": "jupyter"
+    },
+    {
+      "id": "graphify-mcp",
+      "name": "Graphify (local --code-only AST graph)",
+      "purpose": "Callers/callees and blast radius before edits on large codebases.",
+      "install": "uv tool install \"graphifyy[mcp]\" && graphify extract . --code-only; register profiles/templates/mcp-graphify.json"
+    }
+  ],
+  "skill_domains": [
+    "process",
+    "data"
+  ],
+  "key_skills": [
+    "senior-ml-engineer",
+    "pytorch-model-trainer",
+    "jupyter-notebook",
+    "python-pro",
+    "dataviz",
+    "claude-api"
+  ],
+  "recommended_agents": [
+    {
+      "name": "AI Engineer",
+      "role": "builder",
+      "purpose": "Models into production.",
+      "agency": "engineering/engineering-ai-engineer.md",
+      "local_agent": "AI Engineer"
+    },
+    {
+      "name": "Data Engineer",
+      "role": "builder",
+      "purpose": "Pipelines.",
+      "agency": "engineering/engineering-data-engineer.md",
+      "local_agent": "Data Engineer"
+    },
+    {
+      "name": "Model QA Specialist",
+      "role": "qa",
+      "purpose": "Evaluation and audit.",
+      "agency": null,
+      "local_agent": "Model QA Specialist"
+    }
+  ],
+  "starter_systems": [
+    {
+      "name": "Ingestion",
+      "purpose": "Sources, validation.",
+      "template": "SYSTEM"
+    },
+    {
+      "name": "Model",
+      "purpose": "Training, inference.",
+      "template": "SYSTEM"
+    },
+    {
+      "name": "Evaluation",
+      "purpose": "Metrics, test sets.",
+      "template": "SYSTEM"
+    }
+  ],
+  "invariants": [
+    "Every metric names its dataset split and seed."
+  ],
+  "verify": [
+    "tests",
+    "eval run"
+  ],
+  "ship_gate": "web"
+}

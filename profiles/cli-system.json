@@ -1,0 +1,74 @@
+{
+  "id": "cli-system",
+  "name": "CLI & Systems",
+  "description": "CLIs, daemons and native tools in Rust, Go, C/C++ or shell.",
+  "detect": [
+    "Cargo.toml",
+    "go.mod",
+    "CMakeLists.txt",
+    "Makefile"
+  ],
+  "detect_weight": 1,
+  "brain_extras": [],
+  "recommended_mcps": [
+    {
+      "id": "graphify-mcp",
+      "name": "Graphify (local --code-only AST graph)",
+      "purpose": "Callers/callees and blast radius before edits on large codebases.",
+      "install": "uv tool install \"graphifyy[mcp]\" && graphify extract . --code-only; register profiles/templates/mcp-graphify.json"
+    }
+  ],
+  "skill_domains": [
+    "process"
+  ],
+  "key_skills": [
+    "systematic-debugging",
+    "test-driven-development"
+  ],
+  "recommended_agents": [
+    {
+      "name": "Senior Developer",
+      "role": "builder",
+      "purpose": "Implementation.",
+      "agency": "engineering/engineering-senior-developer.md"
+    },
+    {
+      "name": "Developer Tooling Engineer",
+      "role": "builder",
+      "purpose": "CLI UX, packaging.",
+      "agency": "engineering/engineering-developer-tooling-engineer.md"
+    },
+    {
+      "name": "Code Reviewer",
+      "role": "qa",
+      "purpose": "Correctness, security, maintainability.",
+      "agency": "engineering/engineering-code-reviewer.md",
+      "local_agent": "Code Reviewer"
+    }
+  ],
+  "starter_systems": [
+    {
+      "name": "CommandDispatch",
+      "purpose": "Args, subcommands.",
+      "template": "SYSTEM"
+    },
+    {
+      "name": "Config",
+      "purpose": "Files, env, precedence.",
+      "template": "SYSTEM"
+    },
+    {
+      "name": "Output",
+      "purpose": "Formats, exit codes.",
+      "template": "SYSTEM"
+    }
+  ],
+  "invariants": [
+    "Exit codes are documented and stable."
+  ],
+  "verify": [
+    "build",
+    "tests"
+  ],
+  "ship_gate": "web"
+}

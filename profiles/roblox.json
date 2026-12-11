@@ -1,0 +1,168 @@
+{
+  "id": "roblox",
+  "name": "Roblox Experience",
+  "description": "Roblox experiences in Luau: simulators, tycoons, obbies, RPGs, horror, PvP, social hangouts. Studio-first or Rojo-synced.",
+  "detect": [
+    "default.project.json",
+    "*.rbxl",
+    "*.rbxlx",
+    "wally.toml",
+    "aftman.toml",
+    "rokit.toml",
+    "selene.toml",
+    "*.luau",
+    "src/server",
+    "src/shared"
+  ],
+  "detect_weight": 2,
+  "brain_extras": [
+    "design",
+    "playtests"
+  ],
+  "recommended_mcps": [
+    {
+      "id": "roblox-studio",
+      "name": "Roblox Studio MCP (official)",
+      "purpose": "Run Luau in Studio, read/search scripts, inspect the DataModel, start/stop play, capture screen and console, generate assets, call Open Cloud.",
+      "install": "Studio → Assistant/MCP settings → enable the MCP server, then add it to the client (see the Roblox Creator Docs)"
+    },
+    {
+      "id": "rojo",
+      "name": "Rojo (tool, not MCP)",
+      "purpose": "Two-way sync between files on disk (git, review, tests) and Studio.",
+      "install": "rokit add rojo-rbx/rojo && rojo serve"
+    },
+    {
+      "id": "graphify-mcp",
+      "name": "Graphify (local --code-only AST graph)",
+      "purpose": "Callers/callees and blast radius before edits on large codebases.",
+      "install": "uv tool install \"graphifyy[mcp]\" && graphify extract . --code-only; register profiles/templates/mcp-graphify.json"
+    }
+  ],
+  "skill_domains": [
+    "roblox",
+    "game-design",
+    "process",
+    "media"
+  ],
+  "key_skills": [
+    "roblox-game",
+    "rbx-docs-search",
+    "rbx-debug",
+    "rbx-unit-test",
+    "rbx-perf-profiling",
+    "rbx-network-simulator",
+    "rbx-device-simulator-lua",
+    "rbx-instrument-analytics",
+    "rbx-configs-experimentation",
+    "rbx-open-cloud-usage",
+    "rbx-scene-analysis",
+    "rbx-permissions",
+    "rbx-ugc-validation",
+    "rbx-import-asset"
+  ],
+  "recommended_agents": [
+    {
+      "name": "Roblox Systems Scripter",
+      "role": "builder",
+      "purpose": "Luau, client/server security model, Remotes, DataStore, module architecture.",
+      "agency": "game-development/roblox-studio/roblox-systems-scripter.md",
+      "local_agent": "Roblox Systems Scripter"
+    },
+    {
+      "name": "Roblox Experience Designer",
+      "role": "design",
+      "purpose": "Engagement loops, DataStore-driven progression, Passes/Products, retention.",
+      "agency": "game-development/roblox-studio/roblox-experience-designer.md",
+      "local_agent": "Roblox Experience Designer"
+    },
+    {
+      "name": "Roblox Avatar Creator",
+      "role": "builder",
+      "purpose": "UGC items, accessory rigging, Marketplace submission (only if the project ships UGC).",
+      "agency": "game-development/roblox-studio/roblox-avatar-creator.md",
+      "local_agent": "Roblox Avatar Creator"
+    },
+    {
+      "name": "Game Designer",
+      "role": "design",
+      "purpose": "Loops, mechanics, balancing, GDD authorship.",
+      "agency": "game-development/game-designer.md",
+      "local_agent": "Game Designer"
+    },
+    {
+      "name": "Economy Designer",
+      "role": "design",
+      "purpose": "Currencies, sources/sinks, inflation, monetization modelling.",
+      "agency": "game-development/economy-designer.md",
+      "local_agent": "Economy Designer"
+    },
+    {
+      "name": "Level Designer",
+      "role": "design",
+      "purpose": "Spatial flow, encounter pacing, environmental storytelling.",
+      "agency": "game-development/level-designer.md",
+      "local_agent": "Level Designer"
+    },
+    {
+      "name": "Reality Checker",
+      "role": "qa",
+      "purpose": "Adversarial verification: evidence before 'done'.",
+      "agency": "testing/testing-reality-checker.md"
+    },
+    {
+      "name": "Code Reviewer",
+      "role": "qa",
+      "purpose": "Correctness, security, maintainability.",
+      "agency": "engineering/engineering-code-reviewer.md",
+      "local_agent": "Code Reviewer"
+    }
+  ],
+  "starter_systems": [
+    {
+      "name": "Networking",
+      "purpose": "Remote definitions, server-side validation, rate limits: the trust boundary.",
+      "template": "GAME_SYSTEM"
+    },
+    {
+      "name": "PlayerData",
+      "purpose": "Session-locked persistence (ProfileStore or DataStore + UpdateAsync), schema version, migrations, BindToClose.",
+      "template": "GAME_SYSTEM"
+    },
+    {
+      "name": "CoreLoop",
+      "purpose": "The moment-to-moment mechanic from 70_DESIGN.md (e.g. collect → sell → upgrade).",
+      "template": "GAME_SYSTEM"
+    },
+    {
+      "name": "Economy",
+      "purpose": "Currencies, sources/sinks, server-only mutation, inflation guard.",
+      "template": "GAME_SYSTEM"
+    },
+    {
+      "name": "Monetization",
+      "purpose": "Game Passes, Developer Products via ProcessReceipt (idempotent), Premium payouts.",
+      "template": "GAME_SYSTEM"
+    },
+    {
+      "name": "UI",
+      "purpose": "HUD, shops, menus; mobile/console/PC input and safe areas.",
+      "template": "GAME_SYSTEM"
+    }
+  ],
+  "invariants": [
+    "The client is never trusted: every Remote arg is type-, range-, rate- and ownership-checked on the server.",
+    "Currency, inventory and stats change only on the server.",
+    "ProcessReceipt is idempotent and returns PurchaseGranted only after the grant is saved.",
+    "Player data uses session locking and saves on leave and on BindToClose.",
+    "No yields in hot loops; use RunService events and task.* APIs, never wait()/spawn()/delay()."
+  ],
+  "verify": [
+    "rojo build -o build.rbxl (if Rojo)",
+    "selene src",
+    "stylua --check src",
+    "unit tests via rbx-unit-test",
+    "playtest via Studio MCP start_stop_play + get_console_output (zero errors)"
+  ],
+  "ship_gate": "roblox"
+}

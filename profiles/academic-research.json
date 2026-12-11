@@ -1,0 +1,74 @@
+{
+  "id": "academic-research",
+  "name": "Academic Research",
+  "description": "Theses and papers in Markdown, LaTeX or DOCX, with analysis code.",
+  "detect": [
+    "*.tex",
+    "*.bib",
+    "manuscript/",
+    "paper/"
+  ],
+  "detect_weight": 2,
+  "brain_extras": [],
+  "recommended_mcps": [
+    {
+      "id": "pdf",
+      "name": "PDF / citation reader",
+      "purpose": "Read sources.",
+      "install": "pdf skill"
+    }
+  ],
+  "skill_domains": [
+    "docs",
+    "data",
+    "process"
+  ],
+  "key_skills": [
+    "docx",
+    "pdf",
+    "anthropic-skills:deep-research",
+    "dataviz",
+    "jupyter-notebook"
+  ],
+  "recommended_agents": [
+    {
+      "name": "Research Synthesist",
+      "role": "design",
+      "purpose": "Literature synthesis.",
+      "agency": null,
+      "local_agent": "Research Synthesist"
+    },
+    {
+      "name": "Statistician",
+      "role": "qa",
+      "purpose": "Methods and inference.",
+      "agency": null,
+      "local_agent": "Statistician"
+    }
+  ],
+  "starter_systems": [
+    {
+      "name": "ThesisCore",
+      "purpose": "Argument and contribution.",
+      "template": "SYSTEM"
+    },
+    {
+      "name": "LiteratureReview",
+      "purpose": "Sources map.",
+      "template": "SYSTEM"
+    },
+    {
+      "name": "Methodology",
+      "purpose": "Design, analysis plan.",
+      "template": "SYSTEM"
+    }
+  ],
+  "invariants": [
+    "Every claim cites a source in the bibliography."
+  ],
+  "verify": [
+    "build PDF",
+    "citation check"
+  ],
+  "ship_gate": "docs"
+}

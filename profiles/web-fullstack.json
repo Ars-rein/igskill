@@ -1,0 +1,141 @@
+{
+  "id": "web-fullstack",
+  "name": "Web Full-Stack App",
+  "description": "Web apps and SaaS: Next.js/Remix/SvelteKit/Nuxt + Postgres/Supabase + auth + payments.",
+  "detect": [
+    "package.json",
+    "next.config.js",
+    "next.config.ts",
+    "next.config.mjs",
+    "svelte.config.js",
+    "nuxt.config.ts",
+    "remix.config.js",
+    "prisma/schema.prisma",
+    "drizzle.config.ts",
+    "supabase/"
+  ],
+  "detect_weight": 1,
+  "brain_extras": [],
+  "recommended_mcps": [
+    {
+      "id": "claude-in-chrome",
+      "name": "Claude in Chrome / Playwright MCP",
+      "purpose": "Drive the running app: click flows, read console, screenshots.",
+      "install": "Chrome extension, or `claude mcp add playwright npx @playwright/mcp@latest`"
+    },
+    {
+      "id": "postgres",
+      "name": "Postgres / Supabase MCP",
+      "purpose": "Inspect schemas, run migrations, test RLS.",
+      "install": "Supabase MCP or a Postgres MCP server"
+    },
+    {
+      "id": "graphify-mcp",
+      "name": "Graphify (local --code-only AST graph)",
+      "purpose": "Callers/callees and blast radius before edits on large codebases.",
+      "install": "uv tool install \"graphifyy[mcp]\" && graphify extract . --code-only; register profiles/templates/mcp-graphify.json"
+    }
+  ],
+  "skill_domains": [
+    "web-design",
+    "web-motion",
+    "web-build",
+    "clone",
+    "process"
+  ],
+  "key_skills": [
+    "impeccable",
+    "design-taste-frontend",
+    "ui-ux-pro-max:ui-ux-pro-max",
+    "emil-design-eng",
+    "break-ui",
+    "animate",
+    "replica-build",
+    "replica-backend",
+    "replica-test",
+    "ask-sonner",
+    "dataviz"
+  ],
+  "recommended_agents": [
+    {
+      "name": "Frontend Developer",
+      "role": "builder",
+      "purpose": "Components, responsive layout, accessibility, performance.",
+      "agency": "engineering/engineering-frontend-developer.md",
+      "local_agent": "Frontend Developer"
+    },
+    {
+      "name": "Backend Architect",
+      "role": "builder",
+      "purpose": "APIs, auth, data layer, server actions.",
+      "agency": "engineering/engineering-backend-architect.md",
+      "local_agent": "Backend Architect"
+    },
+    {
+      "name": "UI Designer",
+      "role": "design",
+      "purpose": "Design tokens, type, hierarchy, polish.",
+      "agency": "design/design-ui-designer.md",
+      "local_agent": "UI Designer"
+    },
+    {
+      "name": "Database Optimizer",
+      "role": "builder",
+      "purpose": "Schema, indexes, query plans.",
+      "agency": "engineering/engineering-database-optimizer.md",
+      "local_agent": "Database Optimizer"
+    },
+    {
+      "name": "Code Reviewer",
+      "role": "qa",
+      "purpose": "Correctness, security, maintainability.",
+      "agency": "engineering/engineering-code-reviewer.md",
+      "local_agent": "Code Reviewer"
+    },
+    {
+      "name": "Reality Checker",
+      "role": "qa",
+      "purpose": "Adversarial verification: evidence before 'done'.",
+      "agency": "testing/testing-reality-checker.md"
+    }
+  ],
+  "starter_systems": [
+    {
+      "name": "Auth",
+      "purpose": "Identity, sessions, authorization checks.",
+      "template": "SYSTEM"
+    },
+    {
+      "name": "Data",
+      "purpose": "Schema, migrations, access rules (RLS), seed.",
+      "template": "SYSTEM"
+    },
+    {
+      "name": "FrontendUI",
+      "purpose": "Tokens, primitives, layouts, routing.",
+      "template": "SYSTEM"
+    },
+    {
+      "name": "API",
+      "purpose": "Routes/server actions, validation, rate limits, webhooks.",
+      "template": "SYSTEM"
+    },
+    {
+      "name": "Billing",
+      "purpose": "Stripe Checkout/Portal, idempotent webhooks, entitlement.",
+      "template": "SYSTEM"
+    }
+  ],
+  "invariants": [
+    "A second user can never read the first user's rows (tested).",
+    "Webhooks are signature-checked and idempotent.",
+    "Secrets never reach the client bundle."
+  ],
+  "verify": [
+    "npm run build",
+    "npm run lint",
+    "npx playwright test",
+    "axe scan per screen"
+  ],
+  "ship_gate": "web"
+}

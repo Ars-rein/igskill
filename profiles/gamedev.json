@@ -1,0 +1,124 @@
+{
+  "id": "gamedev",
+  "name": "Engine Game (Unity / Godot / Unreal)",
+  "description": "Games and real-time sims in Unity, Godot, Unreal or a custom engine.",
+  "detect": [
+    "Assets/",
+    "ProjectSettings/ProjectSettings.asset",
+    "project.godot",
+    "*.uproject",
+    "Packages/manifest.json"
+  ],
+  "detect_weight": 2,
+  "brain_extras": [
+    "design",
+    "playtests"
+  ],
+  "recommended_mcps": [
+    {
+      "id": "engine-mcp",
+      "name": "Engine MCP (Unity / Godot / Unreal)",
+      "purpose": "Scene hierarchy, component values, console, play mode.",
+      "install": "Engine-specific MCP plugin"
+    },
+    {
+      "id": "graphify-mcp",
+      "name": "Graphify (local --code-only AST graph)",
+      "purpose": "Callers/callees and blast radius before edits on large codebases.",
+      "install": "uv tool install \"graphifyy[mcp]\" && graphify extract . --code-only; register profiles/templates/mcp-graphify.json"
+    }
+  ],
+  "skill_domains": [
+    "game-design",
+    "engines",
+    "process",
+    "media"
+  ],
+  "key_skills": [
+    "systematic-debugging",
+    "test-driven-development"
+  ],
+  "recommended_agents": [
+    {
+      "name": "Game Designer",
+      "role": "design",
+      "purpose": "Loops, mechanics, balancing, GDD authorship.",
+      "agency": "game-development/game-designer.md",
+      "local_agent": "Game Designer"
+    },
+    {
+      "name": "Level Designer",
+      "role": "design",
+      "purpose": "Spatial flow, encounter pacing, environmental storytelling.",
+      "agency": "game-development/level-designer.md",
+      "local_agent": "Level Designer"
+    },
+    {
+      "name": "Unity Architect",
+      "role": "builder",
+      "purpose": "Unity: ScriptableObjects, assembly defs, scene architecture.",
+      "agency": "game-development/unity/unity-architect.md"
+    },
+    {
+      "name": "Godot Gameplay Scripter",
+      "role": "builder",
+      "purpose": "Godot 4: GDScript/C#, nodes, signals.",
+      "agency": "game-development/godot/godot-gameplay-scripter.md"
+    },
+    {
+      "name": "Unreal Systems Engineer",
+      "role": "builder",
+      "purpose": "Unreal: C++/Blueprints, GAS, replication.",
+      "agency": "game-development/unreal-engine/unreal-systems-engineer.md"
+    },
+    {
+      "name": "Technical Artist",
+      "role": "builder",
+      "purpose": "Shaders, VFX, asset pipeline, render performance.",
+      "agency": "game-development/technical-artist.md"
+    },
+    {
+      "name": "Game Audio Engineer",
+      "role": "builder",
+      "purpose": "SFX cues, spatial audio, music states.",
+      "agency": "game-development/game-audio-engineer.md"
+    },
+    {
+      "name": "Reality Checker",
+      "role": "qa",
+      "purpose": "Adversarial verification: evidence before 'done'.",
+      "agency": "testing/testing-reality-checker.md"
+    }
+  ],
+  "starter_systems": [
+    {
+      "name": "Movement",
+      "purpose": "Input, kinematics, collisions, states.",
+      "template": "GAME_SYSTEM"
+    },
+    {
+      "name": "Combat",
+      "purpose": "Damage, hit/hurtboxes, weapons, status effects.",
+      "template": "GAME_SYSTEM"
+    },
+    {
+      "name": "Inventory",
+      "purpose": "Item defs, slots, stacking, persistence.",
+      "template": "GAME_SYSTEM"
+    },
+    {
+      "name": "Audio",
+      "purpose": "Cues, spatial playback, music states.",
+      "template": "GAME_SYSTEM"
+    }
+  ],
+  "invariants": [
+    "Only the coordinator drives the editor/runtime; subagents write code and tests."
+  ],
+  "verify": [
+    "engine build/compile with zero errors",
+    "edit-mode + play-mode tests",
+    "playtest capture"
+  ],
+  "ship_gate": "engine"
+}

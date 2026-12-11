@@ -1,0 +1,53 @@
+feature,area,priority,original,clone,notes
+Single-source-of-truth ownership table,kernel,must,yes,yes,
+Zero-chat-history recovery from brain,kernel,must,yes,yes,
+Empty Brain Protocol (_TBD_ never invented),kernel,must,yes,yes,
+Critical evaluation of proposals,kernel,must,yes,yes,
+BOOT sequence with validation,kernel,must,yes,yes,
+kickoff with smart routing (resume/fresh/advance/scoped),commands,must,yes,yes,
+kickoff tooling and kickoff workforce variants,commands,should,yes,yes,
+shutdown with mandatory Sanity Gate,commands,must,yes,yes,
+doctor with auto-repair and Health Report,commands,must,yes,yes,
+status read-only summary,commands,must,yes,yes,
+batch with Builder/QA loop and retry budget,commands,must,yes,yes,
+batch halts when no QA agent,commands,must,yes,yes,
+update with drift check and approval,commands,must,yes,yes,
+update shields brain and project agents,commands,must,yes,yes,
+Day 0 setup with profile detection,onboarding,must,yes,yes,
+00_PROJECT intent file,brain,must,yes,yes,
+20_PROGRESS execution RAM (8 required keys),brain,must,yes,yes,
+30_DECISIONS log with Index,brain,must,yes,yes,
+40_BACKLOG queue without Doing column,brain,must,yes,yes,
+50_ROADMAP sole milestone authority,brain,must,yes,yes,
+60_AGENTS workforce roster,brain,must,yes,yes,
+systems/ docs from SYSTEM template,brain,must,yes,yes,
+Obsidian wikilinks between brain files,brain,should,yes,yes,
+Stack profiles (7),profiles,must,yes,yes,11 profiles
+Hard Persona Gate (read agent file before planning),workforce,must,yes,yes,
+Agency Agents installer (stdlib),workforce,must,yes,yes,
+Workforce gap check during kickoff,workforce,should,yes,yes,
+Ponytail restraint filter,quality,should,yes,yes,
+Superpowers skills bundled (TDD/SDD/debugging/plans),quality,should,yes,yes,
+Graphify optional code topology,tooling,could,yes,yes,
+Model tier recommendation and execution command block,sessions,should,yes,yes,
+Sidecar git isolation,install,should,yes,partial,"framework is git-tracked by default so teammates get working /axl-* commands; root scratch is ignored; no opt-in ""untracked sidecar"" flag yet"
+Cursor rules,ide,should,yes,yes,
+Codex and Antigravity via AGENTS.md,ide,could,yes,yes,
+Mermaid architecture diagram in README,docs,could,yes,yes,
+Self-hosted genOS brain,repo,could,yes,skip,genOS's own project record; not part of the product
+docs/superpowers plan history,repo,could,yes,skip,genOS's own design history
+Hardcoded model names per platform,sessions,could,yes,skip,replaced by tier names only (fixes gap 10)
+Skills discoverable as Claude Code slash commands,ide,must,no,yes,axlOS-only (gap 1)
+Command names that do not clash with built-ins,ide,must,no,yes,axlOS-only (gap 2)
+Deterministic brain validator and repair script,tooling,must,no,yes,axlOS-only (gap 3)
+Lean kernel with protocols loaded on demand,kernel,must,no,yes,axlOS-only (gap 4)
+Scripted install and update with dry-run plan,install,must,no,yes,axlOS-only (gap 5)
+Roblox profile with Studio MCP and Luau invariants,profiles,must,no,yes,axlOS-only (gap 6)
+Web game and game-design profiles,profiles,must,no,yes,axlOS-only (gap 6)
+Game Design Doc in brain (pillars/loop/economy/tuning),brain,must,no,yes,axlOS-only (gap 6)
+Playtest log with findings to backlog,brain,must,no,yes,axlOS-only (gap 6)
+Game system template (authority/exploits/tuning/telemetry),brain,must,no,yes,axlOS-only (gap 6)
+Skill router across web/game/Roblox/media skills,skills,must,no,yes,axlOS-only (gap 7)
+Router installed-skill audit,skills,should,no,yes,axlOS-only (gap 7)
+Clone lane wiring the Replica commands,commands,must,no,yes,axlOS-only (gap 8)
+Ship gate per profile (web deploy / Roblox publish),commands,must,no,yes,axlOS-only (gap 9)

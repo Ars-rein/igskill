@@ -1,0 +1,6 @@
+---
+description: "axlOS kernel loader: AGENTS.md governs every session."
+alwaysApply: true
+---
+
+Read and follow `AGENTS.md` (repo root, or `axl/AGENTS.md` in an installed project). It defines the axlOS commands (`kickoff`, `shutdown`, `status`, `doctor`, `batch`, `update`, `setup`, `workforce`, `design`, `playtest`, `clone`, `ship`, `skills`), the Project Brain ownership rules, and the protocols in `kernel/protocols/`. Before specialised work, check `kernel/skill-router.md`.

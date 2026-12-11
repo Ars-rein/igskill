@@ -1,0 +1,113 @@
+{
+  "id": "web-frontend",
+  "name": "Websites & Landing Pages",
+  "description": "Marketing sites, landing pages, portfolios, docs sites, one-pagers: design-led, static or lightly dynamic (Astro, Next.js, plain HTML/CSS, Framer-style motion).",
+  "detect": [
+    "astro.config.mjs",
+    "astro.config.ts",
+    "index.html",
+    "tailwind.config.js",
+    "tailwind.config.ts",
+    "vite.config.ts"
+  ],
+  "detect_weight": 1,
+  "brain_extras": [],
+  "recommended_mcps": [
+    {
+      "id": "claude-in-chrome",
+      "name": "Claude in Chrome / Playwright MCP",
+      "purpose": "Drive the running app: click flows, read console, screenshots.",
+      "install": "Chrome extension, or `claude mcp add playwright npx @playwright/mcp@latest`"
+    }
+  ],
+  "skill_domains": [
+    "web-design",
+    "web-motion",
+    "media",
+    "process"
+  ],
+  "key_skills": [
+    "design-taste-frontend",
+    "impeccable",
+    "ui-ux-pro-max:ui-ux-pro-max",
+    "ui-ux-pro-max:design-system",
+    "ui-ux-pro-max:brand",
+    "emil-design-eng",
+    "apple-design",
+    "animate",
+    "animation-performance",
+    "find-animation-opportunities",
+    "mobile-native",
+    "canvas-design"
+  ],
+  "recommended_agents": [
+    {
+      "name": "UI Designer",
+      "role": "design",
+      "purpose": "Design tokens, type, hierarchy, polish.",
+      "agency": "design/design-ui-designer.md",
+      "local_agent": "UI Designer"
+    },
+    {
+      "name": "UX Architect",
+      "role": "design",
+      "purpose": "Information architecture, flows, CSS foundations.",
+      "agency": "design/design-ux-architect.md",
+      "local_agent": "UX Architect"
+    },
+    {
+      "name": "Frontend Developer",
+      "role": "builder",
+      "purpose": "Components, responsive layout, accessibility, performance.",
+      "agency": "engineering/engineering-frontend-developer.md",
+      "local_agent": "Frontend Developer"
+    },
+    {
+      "name": "SEO Specialist",
+      "role": "builder",
+      "purpose": "Technical SEO, metadata, structured data.",
+      "agency": "marketing/marketing-seo-specialist.md"
+    },
+    {
+      "name": "UI Finish-Gate Reviewer",
+      "role": "qa",
+      "purpose": "Catches generic, unfinished UI before ship.",
+      "agency": "design/design-ui-finish-gate-reviewer.md",
+      "local_agent": "UI Finish-Gate Reviewer"
+    },
+    {
+      "name": "Accessibility Auditor",
+      "role": "qa",
+      "purpose": "WCAG audit, keyboard and screen-reader paths.",
+      "agency": "testing/testing-accessibility-auditor.md"
+    }
+  ],
+  "starter_systems": [
+    {
+      "name": "DesignSystem",
+      "purpose": "Tokens, type scale, colour roles, components.",
+      "template": "SYSTEM"
+    },
+    {
+      "name": "Pages",
+      "purpose": "Routes, sections, content model.",
+      "template": "SYSTEM"
+    },
+    {
+      "name": "Motion",
+      "purpose": "Motion rules, easing/duration tokens, reduced-motion.",
+      "template": "SYSTEM"
+    }
+  ],
+  "invariants": [
+    "WCAG AA contrast on every text pair.",
+    "prefers-reduced-motion respected.",
+    "LCP under 2.5 s on mobile."
+  ],
+  "verify": [
+    "npm run build",
+    "screenshot review loop (design-taste-frontend)",
+    "axe + Lighthouse"
+  ],
+  "ship_gate": "web"
+}

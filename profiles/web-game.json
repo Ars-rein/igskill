@@ -1,0 +1,125 @@
+{
+  "id": "web-game",
+  "name": "Web Game",
+  "description": "Browser games with Phaser, PixiJS, Three.js, Babylon.js, Kaplay or a plain canvas: itch.io, Poki, CrazyGames, or your own site.",
+  "detect": [
+    "package.json:phaser",
+    "package.json:pixi.js",
+    "package.json:three",
+    "package.json:@babylonjs",
+    "package.json:kaplay",
+    "package.json:excalibur"
+  ],
+  "detect_weight": 3,
+  "brain_extras": [
+    "design",
+    "playtests"
+  ],
+  "recommended_mcps": [
+    {
+      "id": "claude-in-chrome",
+      "name": "Claude in Chrome / Playwright MCP",
+      "purpose": "Drive the running app: click flows, read console, screenshots.",
+      "install": "Chrome extension, or `claude mcp add playwright npx @playwright/mcp@latest`"
+    },
+    {
+      "id": "graphify-mcp",
+      "name": "Graphify (local --code-only AST graph)",
+      "purpose": "Callers/callees and blast radius before edits on large codebases.",
+      "install": "uv tool install \"graphifyy[mcp]\" && graphify extract . --code-only; register profiles/templates/mcp-graphify.json"
+    }
+  ],
+  "skill_domains": [
+    "game-design",
+    "web-build",
+    "web-motion",
+    "process",
+    "media"
+  ],
+  "key_skills": [
+    "animate",
+    "animation-performance",
+    "mobile-native",
+    "break-ui",
+    "prototype"
+  ],
+  "recommended_agents": [
+    {
+      "name": "Game Designer",
+      "role": "design",
+      "purpose": "Loops, mechanics, balancing, GDD authorship.",
+      "agency": "game-development/game-designer.md",
+      "local_agent": "Game Designer"
+    },
+    {
+      "name": "Frontend Developer",
+      "role": "builder",
+      "purpose": "Components, responsive layout, accessibility, performance.",
+      "agency": "engineering/engineering-frontend-developer.md",
+      "local_agent": "Frontend Developer"
+    },
+    {
+      "name": "Technical Artist",
+      "role": "builder",
+      "purpose": "Shaders, VFX, asset pipeline, render performance.",
+      "agency": "game-development/technical-artist.md"
+    },
+    {
+      "name": "Game Audio Engineer",
+      "role": "builder",
+      "purpose": "SFX cues, spatial audio, music states.",
+      "agency": "game-development/game-audio-engineer.md"
+    },
+    {
+      "name": "Performance Benchmarker",
+      "role": "qa",
+      "purpose": "Frame time, load time, memory budgets.",
+      "agency": "testing/testing-performance-benchmarker.md"
+    },
+    {
+      "name": "Reality Checker",
+      "role": "qa",
+      "purpose": "Adversarial verification: evidence before 'done'.",
+      "agency": "testing/testing-reality-checker.md"
+    }
+  ],
+  "starter_systems": [
+    {
+      "name": "GameLoop",
+      "purpose": "Fixed-timestep update, scenes/states, pause, visibility handling.",
+      "template": "GAME_SYSTEM"
+    },
+    {
+      "name": "Input",
+      "purpose": "Keyboard, mouse, touch and gamepad mapping; remapping.",
+      "template": "GAME_SYSTEM"
+    },
+    {
+      "name": "CoreLoop",
+      "purpose": "The mechanic from 70_DESIGN.md.",
+      "template": "GAME_SYSTEM"
+    },
+    {
+      "name": "SaveData",
+      "purpose": "localStorage/IndexedDB or backend save, versioned.",
+      "template": "GAME_SYSTEM"
+    },
+    {
+      "name": "Audio",
+      "purpose": "Unlock on first gesture, buses, mute persistence.",
+      "template": "GAME_SYSTEM"
+    }
+  ],
+  "invariants": [
+    "Simulation is frame-rate independent (fixed step or delta-scaled).",
+    "Audio starts only after a user gesture.",
+    "60 fps budget on a mid-range phone."
+  ],
+  "verify": [
+    "npm run build",
+    "npm test (if present)",
+    "browser playtest with console clean",
+    "Lighthouse/perf trace on mobile profile"
+  ],
+  "ship_gate": "web"
+}

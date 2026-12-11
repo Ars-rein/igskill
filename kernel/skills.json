@@ -1,0 +1,1079 @@
+{
+  "version": 1,
+  "preamble": "Before specialised work, find the task here and load its skills first. When several are listed, the first one leads and the rest support it. Skills hold current, tested guidance; memory doesn't. `python <AXL>/tools/brain.py skills --check` marks any listed skill that isn't installed on this machine.",
+  "builtin": [
+    "code-review",
+    "security-review",
+    "simplify",
+    "run",
+    "claude-api",
+    "init",
+    "loop",
+    "schedule",
+    "claude-in-chrome",
+    "update-config",
+    "dataviz",
+    "anthropic-skills:deep-research"
+  ],
+  "domains": [
+    {
+      "id": "process",
+      "title": "Process: plan, build, verify",
+      "note": "These apply to every profile. `kickoff` and `batch` call them by name.",
+      "routes": [
+        {
+          "task": "Shape a vague idea into a spec (one question at a time)",
+          "skills": [
+            "brainstorming"
+          ],
+          "agents": [
+            "Software Architect"
+          ],
+          "mcp": []
+        },
+        {
+          "task": "Write the implementation plan for a milestone",
+          "skills": [
+            "writing-plans",
+            "ponytail"
+          ],
+          "agents": [
+            "Plan"
+          ],
+          "mcp": []
+        },
+        {
+          "task": "Execute a plan in this session",
+          "skills": [
+            "executing-plans",
+            "test-driven-development"
+          ],
+          "agents": [],
+          "mcp": []
+        },
+        {
+          "task": "Execute a plan with independent tasks",
+          "skills": [
+            "subagent-driven-development",
+            "dispatching-parallel-agents"
+          ],
+          "agents": [
+            "builder + reviewer from 60_AGENTS"
+          ],
+          "mcp": []
+        },
+        {
+          "task": "Cut over-engineering before writing code",
+          "skills": [
+            "ponytail",
+            "simplify"
+          ],
+          "agents": [],
+          "mcp": []
+        },
+        {
+          "task": "Bug, crash, flaky test, wrong output",
+          "skills": [
+            "systematic-debugging"
+          ],
+          "agents": [],
+          "mcp": [
+            "graphify-mcp"
+          ]
+        },
+        {
+          "task": "Claim something is done",
+          "skills": [
+            "verification-before-completion"
+          ],
+          "agents": [
+            "Reality Checker"
+          ],
+          "mcp": []
+        },
+        {
+          "task": "Review a change",
+          "skills": [
+            "code-review",
+            "requesting-code-review",
+            "receiving-code-review",
+            "security-review"
+          ],
+          "agents": [
+            "Code Reviewer"
+          ],
+          "mcp": []
+        },
+        {
+          "task": "Isolate risky work / finish a branch",
+          "skills": [
+            "using-git-worktrees",
+            "finishing-a-development-branch"
+          ],
+          "agents": [],
+          "mcp": []
+        },
+        {
+          "task": "Run the app to see a change working",
+          "skills": [
+            "run"
+          ],
+          "agents": [],
+          "mcp": [
+            "claude-in-chrome"
+          ]
+        },
+        {
+          "task": "Write or edit a skill (including axlOS skills)",
+          "skills": [
+            "writing-skills",
+            "skill-creator"
+          ],
+          "agents": [],
+          "mcp": []
+        }
+      ]
+    },
+    {
+      "id": "web-design",
+      "title": "Web: visual design and UI",
+      "note": "Lead with one direction skill per page (design-taste-frontend for public pages, impeccable for product UI), then polish with the others.",
+      "routes": [
+        {
+          "task": "Landing page, marketing site, portfolio, hero (public pages)",
+          "skills": [
+            "design-taste-frontend",
+            "ui-ux-pro-max:ui-ux-pro-max",
+            "emil-design-eng"
+          ],
+          "agents": [
+            "UI Designer",
+            "Frontend Developer"
+          ],
+          "mcp": [
+            "claude-in-chrome"
+          ]
+        },
+        {
+          "task": "Product UI: dashboards, settings, forms, onboarding, empty states",
+          "skills": [
+            "impeccable",
+            "ui-ux-pro-max:ui-ux-pro-max",
+            "emil-design-eng"
+          ],
+          "agents": [
+            "UX Architect",
+            "UI Designer"
+          ],
+          "mcp": [
+            "claude-in-chrome"
+          ]
+        },
+        {
+          "task": "Design system, tokens, components",
+          "skills": [
+            "ui-ux-pro-max:design-system",
+            "ui-ux-pro-max:ui-styling",
+            "impeccable",
+            "pick-ui-library"
+          ],
+          "agents": [
+            "UI Designer"
+          ],
+          "mcp": []
+        },
+        {
+          "task": "Brand: colours, type, voice, logo brief",
+          "skills": [
+            "ui-ux-pro-max:brand",
+            "brand-intake",
+            "replica-brand"
+          ],
+          "agents": [
+            "UI Designer"
+          ],
+          "mcp": []
+        },
+        {
+          "task": "Banners, posters, static art, thumbnails",
+          "skills": [
+            "ui-ux-pro-max:banner-design",
+            "canvas-design"
+          ],
+          "agents": [],
+          "mcp": []
+        },
+        {
+          "task": "Apple-style interfaces, gestures, materials",
+          "skills": [
+            "apple-design",
+            "emil-design-eng"
+          ],
+          "agents": [],
+          "mcp": []
+        },
+        {
+          "task": "Mobile web feel (tap, 100vh, safe areas, PWA)",
+          "skills": [
+            "mobile-native"
+          ],
+          "agents": [
+            "Frontend Developer"
+          ],
+          "mcp": []
+        },
+        {
+          "task": "Stress-test a component with worst-case data",
+          "skills": [
+            "break-ui"
+          ],
+          "agents": [
+            "UI Finish-Gate Reviewer"
+          ],
+          "mcp": []
+        },
+        {
+          "task": "Finish gate before shipping UI",
+          "skills": [
+            "impeccable",
+            "break-ui"
+          ],
+          "agents": [
+            "UI Finish-Gate Reviewer",
+            "Accessibility Auditor"
+          ],
+          "mcp": [
+            "claude-in-chrome"
+          ]
+        },
+        {
+          "task": "Charts, KPI tiles, dashboards",
+          "skills": [
+            "dataviz"
+          ],
+          "agents": [
+            "Data Visualization Engineer"
+          ],
+          "mcp": []
+        },
+        {
+          "task": "Toasts (Sonner)",
+          "skills": [
+            "ask-sonner"
+          ],
+          "agents": [],
+          "mcp": []
+        }
+      ]
+    },
+    {
+      "id": "web-motion",
+      "title": "Web: motion and animation",
+      "note": "",
+      "routes": [
+        {
+          "task": "Add or build an animation",
+          "skills": [
+            "animate",
+            "emil-design-eng"
+          ],
+          "agents": [],
+          "mcp": []
+        },
+        {
+          "task": "Janky or dropped-frame animation",
+          "skills": [
+            "animation-performance"
+          ],
+          "agents": [
+            "Performance Benchmarker"
+          ],
+          "mcp": []
+        },
+        {
+          "task": "Review existing motion / audit a codebase",
+          "skills": [
+            "review-animations",
+            "improve-animations"
+          ],
+          "agents": [],
+          "mcp": []
+        },
+        {
+          "task": "Where should things animate?",
+          "skills": [
+            "find-animation-opportunities"
+          ],
+          "agents": [],
+          "mcp": []
+        },
+        {
+          "task": "Name a motion effect",
+          "skills": [
+            "animation-vocabulary"
+          ],
+          "agents": [],
+          "mcp": []
+        },
+        {
+          "task": "React Native / Expo motion and gestures",
+          "skills": [
+            "animate-expo"
+          ],
+          "agents": [],
+          "mcp": []
+        }
+      ]
+    },
+    {
+      "id": "web-build",
+      "title": "Web: build, backend, test, deploy",
+      "note": "The replica-* skills work on any app, not only clones.",
+      "routes": [
+        {
+          "task": "Plan stack, schema, API",
+          "skills": [
+            "replica-architect",
+            "writing-plans"
+          ],
+          "agents": [
+            "Software Architect",
+            "Backend Architect"
+          ],
+          "mcp": []
+        },
+        {
+          "task": "Build screens with every state",
+          "skills": [
+            "replica-build",
+            "impeccable"
+          ],
+          "agents": [
+            "Frontend Developer"
+          ],
+          "mcp": [
+            "claude-in-chrome"
+          ]
+        },
+        {
+          "task": "Auth, DB + RLS, Stripe, email, jobs",
+          "skills": [
+            "replica-backend",
+            "security-review"
+          ],
+          "agents": [
+            "Backend Architect",
+            "Database Optimizer"
+          ],
+          "mcp": [
+            "postgres"
+          ]
+        },
+        {
+          "task": "E2E tests, QA, bug reports",
+          "skills": [
+            "replica-test",
+            "test-driven-development"
+          ],
+          "agents": [
+            "Reality Checker",
+            "Accessibility Auditor"
+          ],
+          "mcp": [
+            "claude-in-chrome"
+          ]
+        },
+        {
+          "task": "Deploy to production on your domain",
+          "skills": [
+            "replica-deploy"
+          ],
+          "agents": [],
+          "mcp": []
+        },
+        {
+          "task": "LLM features (Claude API)",
+          "skills": [
+            "claude-api"
+          ],
+          "agents": [
+            "AI Engineer"
+          ],
+          "mcp": []
+        },
+        {
+          "task": "Swift / iOS",
+          "skills": [
+            "write-swift"
+          ],
+          "agents": [],
+          "mcp": []
+        },
+        {
+          "task": "Python code quality",
+          "skills": [
+            "python-pro"
+          ],
+          "agents": [],
+          "mcp": []
+        }
+      ]
+    },
+    {
+      "id": "clone",
+      "title": "Clone lane (Replica)",
+      "note": "Run in order through the `clone` command. Every step writes to `replica/`. Clean room only: behaviour and UX patterns, never code, assets, copy or trade dress.",
+      "routes": [
+        {
+          "task": "1. Map the target: screens, flows, data model, features",
+          "skills": [
+            "replica-recon"
+          ],
+          "agents": [
+            "UX Researcher"
+          ],
+          "mcp": [
+            "claude-in-chrome"
+          ]
+        },
+        {
+          "task": "2. Stack, schema, API, build order",
+          "skills": [
+            "replica-architect"
+          ],
+          "agents": [
+            "Software Architect"
+          ],
+          "mcp": []
+        },
+        {
+          "task": "3. Design system with original assets",
+          "skills": [
+            "replica-design",
+            "impeccable"
+          ],
+          "agents": [
+            "UI Designer"
+          ],
+          "mcp": []
+        },
+        {
+          "task": "4. Build screen by screen",
+          "skills": [
+            "replica-build"
+          ],
+          "agents": [
+            "Frontend Developer"
+          ],
+          "mcp": []
+        },
+        {
+          "task": "5. Backend: auth, DB, payments, email",
+          "skills": [
+            "replica-backend"
+          ],
+          "agents": [
+            "Backend Architect"
+          ],
+          "mcp": []
+        },
+        {
+          "task": "6. Test every flow",
+          "skills": [
+            "replica-test"
+          ],
+          "agents": [
+            "Reality Checker"
+          ],
+          "mcp": [
+            "claude-in-chrome"
+          ]
+        },
+        {
+          "task": "7. Parity score and layout diff",
+          "skills": [
+            "replica-diff"
+          ],
+          "agents": [],
+          "mcp": []
+        },
+        {
+          "task": "8. Read real reviews, find the gap and the angle",
+          "skills": [
+            "replica-entrepreneur"
+          ],
+          "agents": [
+            "UX Researcher"
+          ],
+          "mcp": []
+        },
+        {
+          "task": "9. Name, palette, voice, leftover sweep",
+          "skills": [
+            "replica-brand"
+          ],
+          "agents": [],
+          "mcp": []
+        },
+        {
+          "task": "10. Landing page, pricing, store listing",
+          "skills": [
+            "replica-launch",
+            "design-taste-frontend"
+          ],
+          "agents": [],
+          "mcp": []
+        },
+        {
+          "task": "11. Preflight and ship",
+          "skills": [
+            "replica-deploy"
+          ],
+          "agents": [],
+          "mcp": []
+        }
+      ]
+    },
+    {
+      "id": "roblox",
+      "title": "Roblox",
+      "note": "`roblox-game` leads every Roblox task and routes to its own references (security, DataStore, combat, monetization, GUI, performance). With Roblox Studio connected, call `list_roblox_skills` and load the `rbx-*` skill before you act.",
+      "routes": [
+        {
+          "task": "New experience: genre scaffold (simulator, tycoon, obby, RPG, horror, PvP)",
+          "skills": [
+            "roblox-game",
+            "brainstorming"
+          ],
+          "agents": [
+            "Roblox Experience Designer",
+            "Game Designer"
+          ],
+          "mcp": [
+            "roblox-studio"
+          ]
+        },
+        {
+          "task": "Luau systems, Remotes, module architecture",
+          "skills": [
+            "roblox-game",
+            "rbx-docs-search"
+          ],
+          "agents": [
+            "Roblox Systems Scripter"
+          ],
+          "mcp": [
+            "roblox-studio",
+            "rojo"
+          ]
+        },
+        {
+          "task": "Save/load data (DataStore, ProfileStore, session locking)",
+          "skills": [
+            "roblox-game"
+          ],
+          "agents": [
+            "Roblox Systems Scripter"
+          ],
+          "mcp": [
+            "roblox-studio"
+          ]
+        },
+        {
+          "task": "Anti-exploit / security audit",
+          "skills": [
+            "roblox-game",
+            "security-review"
+          ],
+          "agents": [
+            "Roblox Systems Scripter",
+            "Code Reviewer"
+          ],
+          "mcp": [
+            "roblox-studio"
+          ]
+        },
+        {
+          "task": "Debug at runtime (breakpoints, threads)",
+          "skills": [
+            "rbx-debug",
+            "systematic-debugging"
+          ],
+          "agents": [],
+          "mcp": [
+            "roblox-studio"
+          ]
+        },
+        {
+          "task": "Unit tests for ModuleScripts",
+          "skills": [
+            "rbx-unit-test",
+            "test-driven-development"
+          ],
+          "agents": [],
+          "mcp": [
+            "roblox-studio"
+          ]
+        },
+        {
+          "task": "Frame spikes, CPU/GPU, memory",
+          "skills": [
+            "rbx-perf-profiling",
+            "rbx-scene-analysis"
+          ],
+          "agents": [
+            "Performance Benchmarker"
+          ],
+          "mcp": [
+            "roblox-studio"
+          ]
+        },
+        {
+          "task": "Lag, desync, rubber-banding",
+          "skills": [
+            "rbx-network-simulator"
+          ],
+          "agents": [],
+          "mcp": [
+            "roblox-studio"
+          ]
+        },
+        {
+          "task": "UI across phone, tablet, console, PC",
+          "skills": [
+            "rbx-device-simulator-lua",
+            "roblox-game"
+          ],
+          "agents": [
+            "UI Designer"
+          ],
+          "mcp": [
+            "roblox-studio"
+          ]
+        },
+        {
+          "task": "Game Passes, Developer Products, shops",
+          "skills": [
+            "roblox-game",
+            "rbx-open-cloud-usage"
+          ],
+          "agents": [
+            "Roblox Experience Designer",
+            "Economy Designer"
+          ],
+          "mcp": [
+            "roblox-studio"
+          ]
+        },
+        {
+          "task": "Analytics funnels and economy events",
+          "skills": [
+            "rbx-instrument-analytics"
+          ],
+          "agents": [
+            "Economy Designer"
+          ],
+          "mcp": [
+            "roblox-studio"
+          ]
+        },
+        {
+          "task": "Live config, feature flags, A/B tests",
+          "skills": [
+            "rbx-configs-experimentation"
+          ],
+          "agents": [],
+          "mcp": [
+            "roblox-studio"
+          ]
+        },
+        {
+          "task": "Import a model (Blender/FBX/glTF)",
+          "skills": [
+            "rbx-import-asset"
+          ],
+          "agents": [
+            "Technical Artist"
+          ],
+          "mcp": [
+            "roblox-studio"
+          ]
+        },
+        {
+          "task": "UGC avatar items: validation",
+          "skills": [
+            "rbx-ugc-validation"
+          ],
+          "agents": [
+            "Roblox Avatar Creator"
+          ],
+          "mcp": [
+            "roblox-studio"
+          ]
+        },
+        {
+          "task": "Open Cloud scopes, 403s, HTTP allowlist",
+          "skills": [
+            "rbx-permissions",
+            "rbx-open-cloud-usage"
+          ],
+          "agents": [],
+          "mcp": [
+            "roblox-studio"
+          ]
+        },
+        {
+          "task": "Generate meshes, materials, textures, scenes, animations",
+          "skills": [
+            "roblox-game"
+          ],
+          "agents": [
+            "Technical Artist",
+            "Level Designer"
+          ],
+          "mcp": [
+            "roblox-studio (generate_mesh, generate_material, generate_scene, generate_animation)"
+          ]
+        },
+        {
+          "task": "Publish checklist",
+          "skills": [
+            "roblox-game"
+          ],
+          "agents": [
+            "Reality Checker"
+          ],
+          "mcp": [
+            "roblox-studio"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "game-design",
+      "title": "Game design",
+      "note": "Write design intent to `brain/70_DESIGN.md` and evidence to `brain/80_PLAYTESTS.md`. The `design` and `playtest` commands drive this.",
+      "routes": [
+        {
+          "task": "Concept, pillars, hook",
+          "skills": [
+            "brainstorming"
+          ],
+          "agents": [
+            "Game Designer"
+          ],
+          "mcp": []
+        },
+        {
+          "task": "Core loop and progression",
+          "skills": [
+            "brainstorming"
+          ],
+          "agents": [
+            "Game Designer"
+          ],
+          "mcp": []
+        },
+        {
+          "task": "Economy, currencies, sources/sinks, pricing",
+          "skills": [
+            "xlsx",
+            "dataviz"
+          ],
+          "agents": [
+            "Economy Designer"
+          ],
+          "mcp": []
+        },
+        {
+          "task": "Levels, encounters, pacing, spatial flow",
+          "skills": [],
+          "agents": [
+            "Level Designer"
+          ],
+          "mcp": [
+            "roblox-studio",
+            "engine-mcp"
+          ]
+        },
+        {
+          "task": "Story, quests, dialogue",
+          "skills": [],
+          "agents": [
+            "Narrative Designer"
+          ],
+          "mcp": []
+        },
+        {
+          "task": "Playable prototype to test a loop fast",
+          "skills": [
+            "prototype",
+            "animate"
+          ],
+          "agents": [
+            "Rapid Prototyper"
+          ],
+          "mcp": [
+            "claude-in-chrome"
+          ]
+        },
+        {
+          "task": "Study a genre or a game's mechanics (clean room)",
+          "skills": [
+            "replica-recon",
+            "replica-entrepreneur"
+          ],
+          "agents": [
+            "Game Designer",
+            "UX Researcher"
+          ],
+          "mcp": []
+        },
+        {
+          "task": "Pitch deck / GDD export",
+          "skills": [
+            "pptx",
+            "docx",
+            "docs"
+          ],
+          "agents": [],
+          "mcp": []
+        },
+        {
+          "task": "Playtest plan and findings",
+          "skills": [
+            "verification-before-completion"
+          ],
+          "agents": [
+            "Reality Checker",
+            "Evidence Collector"
+          ],
+          "mcp": [
+            "roblox-studio",
+            "claude-in-chrome",
+            "engine-mcp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "engines",
+      "title": "Other engines",
+      "note": "Install the persona with `workforce`. Only the coordinator drives the editor.",
+      "routes": [
+        {
+          "task": "Unity",
+          "skills": [
+            "systematic-debugging",
+            "test-driven-development"
+          ],
+          "agents": [
+            "Unity Architect"
+          ],
+          "mcp": [
+            "engine-mcp"
+          ]
+        },
+        {
+          "task": "Godot",
+          "skills": [
+            "systematic-debugging"
+          ],
+          "agents": [
+            "Godot Gameplay Scripter"
+          ],
+          "mcp": [
+            "engine-mcp"
+          ]
+        },
+        {
+          "task": "Unreal",
+          "skills": [
+            "systematic-debugging"
+          ],
+          "agents": [
+            "Unreal Systems Engineer"
+          ],
+          "mcp": [
+            "engine-mcp"
+          ]
+        },
+        {
+          "task": "Web game (Phaser, Pixi, Three.js)",
+          "skills": [
+            "animate",
+            "animation-performance",
+            "mobile-native"
+          ],
+          "agents": [
+            "Frontend Developer",
+            "Technical Artist"
+          ],
+          "mcp": [
+            "claude-in-chrome"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "title": "Marketing and media",
+      "note": "For trailers, launch posts, store art and social clips.",
+      "routes": [
+        {
+          "task": "Short motion clip from a brief",
+          "skills": [
+            "motion-director",
+            "motion-brief-writer",
+            "motion-prompt-writer"
+          ],
+          "agents": [],
+          "mcp": []
+        },
+        {
+          "task": "Launch / promo video",
+          "skills": [
+            "launch-video",
+            "apple-launch-film",
+            "title-sequence-3d"
+          ],
+          "agents": [],
+          "mcp": []
+        },
+        {
+          "task": "Explainer video",
+          "skills": [
+            "vox-explainer"
+          ],
+          "agents": [],
+          "mcp": []
+        },
+        {
+          "task": "Animated chart, milestone or stat",
+          "skills": [
+            "animated-chart",
+            "milestone-reveal"
+          ],
+          "agents": [],
+          "mcp": []
+        },
+        {
+          "task": "Animated cover / GIF / reel export",
+          "skills": [
+            "loop-cover",
+            "reel-export",
+            "newsletter-promo"
+          ],
+          "agents": [],
+          "mcp": []
+        },
+        {
+          "task": "Motion from a reference / effects",
+          "skills": [
+            "reference-to-motion",
+            "motion-effects"
+          ],
+          "agents": [],
+          "mcp": []
+        },
+        {
+          "task": "Brand setup for motion",
+          "skills": [
+            "brand-intake"
+          ],
+          "agents": [],
+          "mcp": []
+        },
+        {
+          "task": "Store listing, ASO, landing copy",
+          "skills": [
+            "replica-launch"
+          ],
+          "agents": [
+            "App Store Optimizer"
+          ],
+          "mcp": []
+        }
+      ]
+    },
+    {
+      "id": "docs",
+      "title": "Documents and office files",
+      "note": "",
+      "routes": [
+        {
+          "task": "Shareable doc (default for write-ups)",
+          "skills": [
+            "docs"
+          ],
+          "agents": [],
+          "mcp": []
+        },
+        {
+          "task": "Word / PDF / slides / spreadsheet file",
+          "skills": [
+            "docx",
+            "pdf",
+            "pptx",
+            "xlsx"
+          ],
+          "agents": [],
+          "mcp": []
+        },
+        {
+          "task": "Google Docs/Sheets/Slides",
+          "skills": [
+            "google-workspace"
+          ],
+          "agents": [],
+          "mcp": []
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "title": "Data and ML",
+      "note": "",
+      "routes": [
+        {
+          "task": "Notebooks",
+          "skills": [
+            "jupyter-notebook"
+          ],
+          "agents": [],
+          "mcp": []
+        },
+        {
+          "task": "Train / evaluate models",
+          "skills": [
+            "senior-ml-engineer",
+            "pytorch-model-trainer"
+          ],
+          "agents": [
+            "AI Engineer",
+            "Model QA Specialist"
+          ],
+          "mcp": []
+        },
+        {
+          "task": "Deep research with sources",
+          "skills": [
+            "anthropic-skills:deep-research"
+          ],
+          "agents": [
+            "Research Synthesist"
+          ],
+          "mcp": []
+        }
+      ]
+    }
+  ],
+  "rules": [
+    "Load the skill before acting, not after. If a listed skill is missing, say so and continue with the next one in the row.",
+    "One direction skill per surface. Don't stack design-taste-frontend and impeccable on the same page; the others polish.",
+    "Roblox: `roblox-game` first, then the `rbx-*` skill for the area. Never write Roblox APIs from memory when `rbx-docs-search` is available.",
+    "Agents listed are subagent types available in the host, or Agency Agents personas installed with `workforce`. A persona must be in brain/60_AGENTS.md before batch uses it.",
+    "Clone and study work follows AGENTS.md section 9 (clean room; mechanics, not a specific game's identity).",
+    "When this file changes, regenerate the table: `python tools/brain.py skills --markdown > kernel/skill-router.md`."
+  ]
+}
